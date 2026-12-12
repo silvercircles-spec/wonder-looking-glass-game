@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wonder: The Looking-Glass Trial</title>
+    <meta name="description" content="A gentle, playable Wonderland adventure. Collect Collin Points and find the looking-glass door." />
+    <meta name="theme-color" content="#1b1222" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icon.svg" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.82em%22 font-size=%2282%22 fill=%22%23c7ab70%22>W</text></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">W</span>
+          <span>THE WONDER EXPERIMENT</span>
+        </div>
+        <div class="level">CHAPTER <span id="chapter">01</span> / 05</div>
+      </header>
+
+      <section class="game-frame" id="gameFrame">
+        <canvas id="game" aria-label="Wonderland adventure game"></canvas>
+
+        <div class="hud">
+          <div class="identity">
+            <div class="portrait"><span>♟</span></div>
+            <div>
+              <div class="name">ALICE</div>
+              <div class="hearts" id="hearts">♥ ♥ ♥</div>
+            </div>
+          </div>
+          <div class="score">
+              <span>COLLIN POINTS</span>
+            <strong id="memoryCount">0 / 5</strong>
+          </div>
+        </div>
+
+          <div class="game-tools">
+            <span id="controllerStatus" aria-live="polite">KEYBOARD · CONNECT A CONTROLLER ANY TIME</span>
+            <button id="installButton" class="install-button" hidden>INSTALL GAME</button>
+            <a class="install-button download-link" href="wonder-game.zip" download>DOWNLOAD</a>
+          </div>
+
+        <div class="dialogue" id="dialogue">
+          <span class="speaker">A WHITE RABBIT</span>
+          <p id="dialogueText">"You’re late, Alice. The dream will decide whether it keeps you."</p>
+        </div>
+
+        <div class="start-overlay" id="startOverlay">
+          <div class="rune">✦</div>
+          <p class="eyebrow">CHAPTER ONE</p>
+          <h1>The Looking-Glass<br />Trial</h1>
+          <p class="intro">Gather five Collin Points. Choose kindness. Find the crimson door.</p>
+          <label class="mercy-choice">
+            <input id="mercyToggle" type="checkbox" checked />
+            <span class="switch"></span>
+            <span><strong>MERCY PATH</strong><small>Nonviolent journey · no lives lost</small></span>
+          </label>
+          <button id="startButton">ENTER THE DREAM <span>→</span></button>
+          <a class="source-download" href="wonder-game.zip" download>DOWNLOAD THE OFFLINE GAME</a>
+          <div class="controls"><kbd>←</kbd><kbd>→</kbd> MOVE <b>·</b> <kbd>SPACE</kbd> JUMP <b>·</b> CONTROLLER: STICK + A</div>
+          <p class="install-hint">Bluetooth: pair your controller in device settings, then press a button. iPhone/iPad: Share → Add to Home Screen to keep playing offline.</p>
+        </div>
+
+        <div class="end-overlay" id="endOverlay">
+          <p class="eyebrow" id="endEyebrow">TRIAL COMPLETE</p>
+          <h2 id="endTitle">The dream remembers you.</h2>
+          <p id="endText"></p>
+          <button id="restartButton">RETURN TO THE BEGINNING <span>↻</span></button>
+        </div>
+      </section>
+      <nav class="touch-controls" aria-label="Touch game controls">
+        <div class="touch-cluster">
+          <button class="touch-button" data-control="left" aria-label="Move left">‹</button>
+          <button class="touch-button" data-control="right" aria-label="Move right">›</button>
+        </div>
+        <button class="touch-button jump-button" data-control="jump" aria-label="Jump">JUMP</button>
+      </nav>
+    </main>
+    <script src="game.js"></script>
+    <script>
+      if (location.protocol === "file:") {
+        document.querySelectorAll(".download-link, .source-download").forEach(link => link.hidden = true);
+      }
+      if ("serviceWorker" in navigator && window.isSecureContext) {
+        window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(error => console.error("Offline support could not be enabled:", error)));
+      }
+    </script>
+  </body>
+</html>

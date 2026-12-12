@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Wonder: The Looking-Glass Trial",
+  "short_name": "Wonder Trial",
+  "description": "A gentle offline Wonderland platform adventure.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1b1222",
+  "theme_color": "#1b1222",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
